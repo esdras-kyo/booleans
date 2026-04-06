@@ -19,14 +19,14 @@ export function StepsTable({ table }: StepsTableProps) {
         Passo a passo
       </h2>
       <div className="overflow-x-auto rounded-lg border border-border">
-        <table className="w-full font-mono text-sm">
+        <table className="w-full font-mono text-xs sm:text-sm">
           <thead>
             <tr className="border-b border-border bg-background-secondary">
               {variables.map((v) => (
                 <th
                   key={v}
                   scope="col"
-                  className="px-4 py-3 text-center font-semibold text-foreground"
+                  className="px-2.5 py-2.5 text-center font-semibold text-foreground sm:px-4 sm:py-3"
                 >
                   {v}
                 </th>
@@ -35,7 +35,7 @@ export function StepsTable({ table }: StepsTableProps) {
                 <th
                   key={i}
                   scope="col"
-                  className={`px-4 py-3 text-center font-semibold ${
+                  className={`whitespace-nowrap px-2.5 py-2.5 text-center font-semibold sm:px-4 sm:py-3 ${
                     i === lastIndex
                       ? "border-l-2 border-accent/30 text-accent"
                       : "border-l border-border text-foreground-muted"
@@ -59,7 +59,7 @@ export function StepsTable({ table }: StepsTableProps) {
                 {variables.map((v) => (
                   <td
                     key={v}
-                    className={`px-4 py-2.5 text-center ${
+                    className={`px-2.5 py-2 text-center sm:px-4 sm:py-2.5 ${
                       row.values[v]
                         ? "font-medium text-true-value"
                         : "text-false-value"
@@ -71,7 +71,7 @@ export function StepsTable({ table }: StepsTableProps) {
                 {row.steps.map((val, j) => (
                   <td
                     key={j}
-                    className={`px-4 py-2.5 text-center ${
+                    className={`px-2.5 py-2 text-center sm:px-4 sm:py-2.5 ${
                       j === lastIndex
                         ? "border-l-2 border-accent/30"
                         : "border-l border-border/50"

@@ -9,21 +9,21 @@ interface TruthTableProps {
 export function TruthTable({ table }: TruthTableProps) {
   return (
     <div className="overflow-x-auto rounded-lg border border-border">
-      <table className="w-full font-mono text-sm">
+      <table className="w-full font-mono text-xs sm:text-sm">
         <thead>
           <tr className="border-b border-border bg-background-secondary">
             {table.variables.map((v) => (
               <th
                 key={v}
                 scope="col"
-                className="px-4 py-3 text-center font-semibold text-foreground"
+                className="px-2.5 py-2.5 text-center font-semibold text-foreground sm:px-4 sm:py-3"
               >
                 {v}
               </th>
             ))}
             <th
               scope="col"
-              className="border-l-2 border-accent/30 px-4 py-3 text-center font-semibold text-accent"
+              className="whitespace-nowrap border-l-2 border-accent/30 px-2.5 py-2.5 text-center font-semibold text-accent sm:px-4 sm:py-3"
             >
               {table.formattedExpression}
             </th>
@@ -42,7 +42,7 @@ export function TruthTable({ table }: TruthTableProps) {
               {table.variables.map((v) => (
                 <td
                   key={v}
-                  className={`px-4 py-2.5 text-center ${
+                  className={`px-2.5 py-2 text-center sm:px-4 sm:py-2.5 ${
                     row.values[v]
                       ? "font-medium text-true-value"
                       : "text-false-value"
@@ -52,7 +52,7 @@ export function TruthTable({ table }: TruthTableProps) {
                 </td>
               ))}
               <td
-                className={`border-l-2 border-accent/30 px-4 py-2.5 text-center ${
+                className={`border-l-2 border-accent/30 px-2.5 py-2 text-center sm:px-4 sm:py-2.5 ${
                   row.result
                     ? "font-medium text-true-value"
                     : "text-false-value"

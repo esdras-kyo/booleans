@@ -7,6 +7,7 @@ import { StepsTable } from "./steps-table";
 import { VariableLegend } from "./variable-legend";
 import { OperatorHelp } from "./operator-help";
 import { ClassificationBadge } from "./classification-badge";
+import { AuraCounter } from "./aura-counter";
 import { generateTruthTable } from "@/lib/truth-table";
 import type { TruthTable as TruthTableData } from "@/lib/truth-table";
 
@@ -26,8 +27,12 @@ export function BooleanApp() {
   }, [deferredExpression]);
 
   return (
-    <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+    <main className="flex min-h-screen flex-col bg-background bg-grid w-full relative">
+      <div className="bg-blobs" />
+      <div className="relative z-10 flex md:justify-end md:pr-4 justify-center w-full items-center">
+      <AuraCounter />
+      </div>
+      <div className="relative z-10 mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-24">
         <div className="mb-12 text-center">
           <h1 className="font-mono text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             booleans
@@ -51,7 +56,7 @@ export function BooleanApp() {
         {truthTable && (
           <div className="space-y-8">
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 <VariableLegend
                   variables={truthTable.variables}
                   rowCount={truthTable.rows.length}
@@ -64,6 +69,9 @@ export function BooleanApp() {
           </div>
         )}
       </div>
+      <footer className="relative z-10 mt-auto pb-8 pt-32 text-center text-sm text-foreground-muted w-full items-start flex justify-start pl-12">
+      © {new Date().getFullYear()} esdras
+      </footer>
     </main>
   );
 }
